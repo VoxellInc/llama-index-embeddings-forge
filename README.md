@@ -1,11 +1,9 @@
 # llama-index-embeddings-forge
 
-LlamaIndex embeddings for [**Forge**](https://voxell.ai/forge), Voxell's hosted text-embedding API.
+LlamaIndex embeddings for [**Voxell Forge**](https://voxell.ai/forge/), Voxell's OpenAI-compatible text-embedding and retrieval platform.
 
 Voxell's Ingot-8B-R3 ranks #1 for English on the public MTEB leaderboard (English v2), with a 75.98
-mean task score across 41 tasks. It is the top usable English embedding model. See the
-[model card](https://huggingface.co/JCorners/Ingot-8B-R3), or try Forge with no signup on the
-[playground](https://playground.voxell.ai).
+mean task score across 41 tasks. See the [model card](https://huggingface.co/JCorners/Ingot-8B-R3).
 
 ## Retrieval, measured on public documents
 
@@ -20,32 +18,25 @@ passages in total. Each corpus has 200 questions (800 in all), measured 2026-10-
 | arXiv technical papers | 589 | 86.5% | 96% |
 | All four | 7,817 | 83% | 90% |
 
-The right document is in the top ten for 95% of the questions.
+The right document is in the top ten for 95% of the questions. With two-stage `Max` neural
+reranking, Voxell Forge reaches `0.8849 nDCG@10` and `75.93% Strict@1`.
 
 What these numbers are: the questions were written by a model from the documents, and each result
-was judged against the passage text. That is easier than a test set written by people. The numbers
-describe what Voxell's hosted retrieval does on these four corpora. They are not a comparison with
-any other system, and they are not a promise about your corpus.
-
-They measure the whole hosted pipeline, of which embedding is one step. This package gives
-LlamaIndex the embeddings. It does not run the rest of that pipeline for you.
-
-The receipts, with sample questions including ones the hosted retrieval got wrong, are at
+was judged against the passage text. That is easier than a test set written by people. They measure
+the hosted retrieval pipeline, of which embedding is one step. This package gives LlamaIndex the
+embeddings. The receipts, with sample questions including misses, are at
 [voxell.ai/retrieval](https://voxell.ai/retrieval/).
 
 ## Why Forge
 
-One API, three tiers. Pick your point on the quality and cost curve:
+| Tier | Dim | Pricing & Notes |
+| ----- | --- | --------------- |
+| `turbo` | 1024 | `$0` forever (free tier, rate-limited, default, MRL `256..1024`) |
+| `pro` | 2560 | `$0.25/1M` tokens (Matryoshka `256..2560`) |
 
-| Tier | Dim | Notes |
-| ----- | --- | ----- |
-| `turbo` | 1024 | fast, low cost |
-| `pro` | 2560 | balanced quality and cost |
-| `ultra` | 4096 | highest quality, top tier |
-
-Matryoshka (MRL) dimensions are real: truncated vectors are re-normalized, so a shorter `dim` is a
-unit-norm prefix of the full vector, which means a smaller index with minimal quality loss. Forge
-logs request metadata only (model, tokens, latency), never your text or vectors.
+Matryoshka (MRL) dimensions are re-normalized server-side, so a shorter `dimensions` value is a
+unit-norm prefix of the full vector, yielding a smaller index with minimal quality loss. Forge logs
+request metadata only (model, tokens, latency), never your text or vectors.
 
 ## Install
 
@@ -86,19 +77,28 @@ q = await embed_model.aget_query_embedding("a search query")
 ### Matryoshka (shorter vectors)
 
 ```python
-embed_model = ForgeEmbedding(model="turbo", dimensions=256)  # re-normalized 256-d vectors
+embed_model = ForgeEmbedding(model="pro", dimensions=512)  # re-normalized 512-d vectors
 ```
 
 ## Configuration
 
 | Arg | Default | Notes |
 | --- | ------- | ----- |
-| `model` | `"turbo"` | `turbo` \| `pro` \| `ultra` (stored as `model_name`) |
-| `api_key` | `FORGE_API_KEY` env | get one at [dash.voxell.ai](https://dash.voxell.ai) |
-| `base_url` | `https://api.voxell.ai` | |
-| `dimensions` | `None` | Matryoshka truncation, e.g. `256` |
+| `model` | `"turbo"` | `turbo` (`1024d`, free forever) or `pro` (`2560d` MRL) |
+| `api_key` | `FORGE_API_KEY` env | create a free key at [dash.voxell.ai](https://dash.voxell.ai) |
+| `base_url` | `https://api.voxell.ai` | override for `Forge Local` sovereign VPC appliances |
+| `dimensions` | `None` | Matryoshka truncation, e.g. `256` or `512` |
 | `timeout` | `30.0` | seconds |
+
+## Documentation, Benchmarks & Zero-Install MCP
+
+- **Voxell Forge Overview:** [https://voxell.ai/forge/](https://voxell.ai/forge/)
+- **Pricing & Forge Local Sovereign VPC (`< 14 GB` single GPU):** [https://voxell.ai/pricing/](https://voxell.ai/pricing/)
+- **LLM Technical Authority Map (`/llms.txt`):** [https://voxell.ai/llms.txt](https://voxell.ai/llms.txt)
+- **Zero-Install Remote HTTP MCP (`forge_xray_audit` & `forge_bakeoff_compare`):** [https://api.voxell.ai/mcp/try](https://api.voxell.ai/mcp/try) (stdio package: [`@voxell/forge-mcp`](https://github.com/VoxellInc/forge-mcp))
+- **Migrate from OpenAI `text-embedding-3-large`:** [https://voxell.ai/compare/migrate-from-openai-text-embedding-3-large/](https://voxell.ai/compare/migrate-from-openai-text-embedding-3-large/)
+- **Vertex AI Search vs Forge Sovereign VPC:** [https://voxell.ai/compare/vertex-ai-search-vs-forge-vpc/](https://voxell.ai/compare/vertex-ai-search-vs-forge-vpc/)
 
 ## License
 
-MIT © Voxell, Inc.
+MIT (c) Voxell, Inc.
