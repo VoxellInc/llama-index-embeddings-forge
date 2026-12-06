@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "llama-index-embeddings-forge: LlamaIndex Embeddings Integration for Voxell Forge"
+message: "If you use llama-index-embeddings-forge in Python RAG pipelines, please cite it using this metadata."
+type: software
+version: "0.1.2"
+date-released: "2026-12-06"
+license: MIT
+url: "https://voxell.ai/forge/"
+repository-code: "https://github.com/VoxellInc/llama-index-embeddings-forge"
+authors:
+  - family-names: "Corners"
+    given-names: "Jonathan"
+    affiliation: "Voxell, Inc."
+  - name: "Voxell, Inc."
+    website: "https://voxell.ai"
+keywords:
+  - "LlamaIndex"
+  - "Python"
+  - "Embeddings"
+  - "Matryoshka Representation Learning"
+  - "Model Context Protocol"
+  - "Voxell Forge"
