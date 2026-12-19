@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "llama-index-embeddings-forge"
 version = "0.1.2"
-description = "LlamaIndex embeddings for Forge, Voxell's hosted text-embedding API (turbo, pro, ultra tiers). Voxell's Ingot-8B-R3 ranks #1 for English on the public MTEB leaderboard. Voxell's full hosted retrieval pipeline, of which embedding is one step, measured on 980,885 passages from four public corpora: the first result answers 83% of 800 model-written questions, an easier test than questions written by people."
+description = "LlamaIndex embeddings for Voxell Forge: OpenAI-compatible text embeddings (Turbo, Preon, Pro, Ultra), Streamable HTTP MCP, and primary-source retrieval measured on 980,885 passages (87% answer@1, 95% answer@3, 98% doc@10)."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
@@ -22,7 +22,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://voxell.ai/forge"
+Homepage = "https://voxell.ai/forge/"
+"MCP Hub & Live Demo" = "https://voxell.ai/mcp/"
+"Retrieval Receipts" = "https://voxell.ai/retrieval/"
+"Verified Docs Spaces" = "https://voxell.ai/atlas/"
 Repository = "https://github.com/VoxellInc/llama-index-embeddings-forge"
 Issues = "https://github.com/VoxellInc/llama-index-embeddings-forge/issues"
 
